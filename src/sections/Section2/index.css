@@ -1,0 +1,187 @@
+/* EventsSection.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+:root{
+  --text-dark:#1f2937;
+  --muted:#374151;
+  --accent:#e11d48;
+  --card-bg:#ffffff;
+  --tile-border:#edeff2;
+}
+
+*{box-sizing:border-box}
+body{font-family:'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:var(--text-dark);}
+
+/* Section wrapper */
+.events-section{
+  padding: 48px 20px 96px;
+  background: #fff;
+  text-align: center;
+}
+
+/* Heading */
+.section-heading{
+  font-size: 36px;
+  font-weight: 800;
+  margin: 8px 0 32px;
+}
+
+/* Grid of city tiles */
+.cities-grid{
+  max-width: 1200px;
+  margin: 0 auto 48px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 22px;
+  justify-items: center;
+  align-items: center;
+  padding: 0 20px;
+}
+
+/* individual tile */
+.city-tile{
+  width: 180px;
+  height: 140px;
+  background: var(--card-bg);
+  border: 1px solid var(--tile-border);
+  border-radius: 14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:16px;
+  cursor:pointer;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.city-tile:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+  border-color: var(--accent);
+}
+
+.city-icon{
+  color: #111827;
+  width:46px;height:46px;
+}
+
+/* city label */
+.city-name{
+  margin-top:4px;
+  font-weight:800;
+  letter-spacing:0.6px;
+  color:var(--text-dark);
+  font-size:14px;
+}
+
+/* Centered featured card wrapper */
+.featured-wrap{
+  display:flex;
+  justify-content:center;
+  margin-top:18px;
+  padding: 10px 20px 40px;
+}
+
+/* Featured card */
+.featured-card{
+  width: 780px;
+  max-width:92%;
+  display:flex;
+  align-items:stretch;
+  background:var(--card-bg);
+  border-radius:16px;
+  border:1px solid #e8e8ea;
+  overflow:hidden;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  cursor:pointer;
+}
+
+/* On hover -> accent color for border & text */
+.featured-card:hover{
+  border-color:var(--accent);
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(225,29,72,0.12);
+}
+
+.featured-image{
+  width: 310px;
+  min-width: 280px;
+  max-width: 40%;
+  overflow:hidden;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  background: linear-gradient(180deg, #fff 0%, #fff0 100%);
+  padding: 18px;
+}
+.featured-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:14px;
+  display:block;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Info area */
+.featured-info{
+  flex:1;
+  padding: 48px 46px;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.featured-title{
+  font-size:28px;
+  margin:0 0 6px;
+  font-weight:800;
+  transition: color .25s ease;
+  color:var(--text-dark);
+}
+
+.featured-location{
+  margin:0;
+  color:var(--muted);
+  font-size:15px;
+  margin-bottom:18px;
+}
+
+.featured-divider{
+  border:none;
+  border-top:1px solid #eee;
+  margin:12px 0 22px;
+}
+
+.featured-date{
+  margin:0;
+  font-weight:700;
+  color:var(--accent);
+  font-size:18px;
+  transition: color .25s ease;
+}
+
+/* Hover changes for text color to accent */
+.featured-card:hover .featured-title{ color:var(--accent); }
+.featured-card:hover .featured-date{ color: #b91c1c; }
+
+/* Responsive tweaks */
+@media (max-width:900px){
+  .featured-card{ flex-direction:column; align-items:center; width: 480px; }
+  .featured-image{ width:100%; max-width:100%; padding:14px; }
+  .featured-image img{ border-radius:12px; height:220px; }
+  .featured-info{ padding:20px 22px; text-align:center; }
+  .featured-title{ font-size:22px; }
+  .featured-location{ margin-bottom:10px; }
+  .city-tile{ width:160px; height:132px; }
+}
+
+@media (max-width:480px){
+  .cities-grid{ gap:12px; grid-template-columns: repeat(2, 1fr); }
+  .city-tile{ width:140px; height:120px; padding:12px; }
+  .section-heading{ font-size:28px; }
+  .featured-card{ width:100%; }
+}
